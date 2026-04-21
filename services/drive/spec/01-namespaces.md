@@ -1,19 +1,33 @@
-# Synology Drive API Namespaces
+# File Management & Labels: SYNO.SynologyDrive
 
-## 1. File Operations (`SYNO.SynologyDrive.Files`)
+## 1. File Operations (Files)
+*   **Endpoint**: `/webapi/entry.cgi`
+*   **API**: `SYNO.SynologyDrive.Files`
 
-### Create Folder
-*   **Method:** `create` | **Version:** `8`
-*   **Parameters:**
-    *   `path`: Full destination path (e.g., `"/MyDrive/Work/NewFolder"`).
-    *   `type`: Set to `"folder"`.
-    *   `conflict_action`: `"autorename"`, `"overwrite"`, or `"stop"`.
+### Create Folder (Version 8)
+*   **Method**: `create`
+*   **Parameters**:
+    - `path`: (String) Full destination path (e.g., `"/MyDrive/Research"`).
+    - `type`: (String) Set to `"folder"`.
+    - `conflict_action`: (String) `"autorename"`, `"overwrite"`, or `"stop"`.
+    - `mute`: (Boolean) Suppress notifications if true.
 
-### Label / Tag Files
-*   **Method:** `label` | **Version:** `1`
-*   **Parameters:**
-    *   `files`: JSON Array of file paths.
-    *   `labels`: JSON Array of objects, e.g., `[{"action": "add", "label_id": "123"}]`.
+### List Files (Version 5)
+*   **Method**: `list`
+*   **Parameters**:
+    - `path`: (String) Parent folder path.
+    - `offset`: (Integer) For pagination.
+    - `limit`: (Integer) Page size.
+    - `sort_by`: (String) `"name"`, `"size"`, `"modified_time"`, `"type"`.
+    - `sort_direction`: (String) `"asc"` or `"desc"`.
 
-## 2. Labels Management (`SYNO.SynologyDrive.Labels`)
-Used to manage the global set of labels/tags available in the Drive ecosystem.
+## 2. Metadata Labels (Labels)
+*   **API**: `SYNO.SynologyDrive.Files`
+*   **Method**: `label`
+*   **Version**: `1`
+
+### Request Parameters
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `files` | JSON Array | Array of absolute file paths to modify. |
+| `labels` | JSON Array | Array of objects: `[{"action": "add", "label_id": "id"}]`. Actions: `"add"`, `"delete"`. |

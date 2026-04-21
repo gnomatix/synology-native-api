@@ -1,33 +1,38 @@
-# OIDC & SSO Authentication (`SYNO.API.Auth` v7)
+# OIDC & SSO Authentication (SYNO.API.Auth v7)
 
 ## Overview
-DSM 7 introduces version 7 of the `SYNO.API.Auth` namespace, which supports a modern OpenID Connect (OIDC) / OAuth 2.0 based login flow. This is the preferred method for secure, passwordless authentication for native clients.
+DSM 7 introduces version 7 of the `SYNO.API.Auth` namespace, which supports a modern OpenID Connect (OIDC) / OAuth 2.0 based login flow. This enables secure, passwordless authentication for native clients using the Authorization Code flow with PKCE.
 
-## Login via OIDC Code (PKCE)
+## 1. Authorization Request (Step 1)
 
-*   **API:** `SYNO.API.Auth`
-*   **Method:** `login`
-*   **Version:** `7`
+*   **Endpoint**: `/sso/OIDC/authorize`
+*   **Method**: GET
 
-### Payload Parameters
-*   `type`: String (Set to `"code"`)
-*   `code`: String (The authorization code obtained from the Synology SSO/OIDC provider)
-*   `code_verifier`: String (The PKCE verifier matched against the code challenge used during authorization)
-*   `ik_message`: String (Encrypted session metadata used by the Synology login library)
-*   `session`: String (Typically `"Chat"`, `"Drive"`, etc.)
-*   `device_id`: String (Unique identifier for the client device)
-*   `rememberme`: String (`"1"` or `"0"`)
+### Query Parameters
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `client_id` | String | The application ID from Synology SSO Server. |
+| `redirect_uri` | String | The registered callback URL. |
+| `response_type` | String | Set to `"code"`. |
+| `scope` | String | `"openid profile email"`. |
+| `code_challenge` | String | Base64URL-encoded SHA256 hash of the verifier. |
+| `code_challenge_method` | String | Set to `"S256"`. |
 
-### Flow
-1.  **Authorize**: The client initiates an OIDC authorization request to the Synology SSO Server (typically via a browser or system webview) using PKCE.
-2.  **Redirect**: The server redirects back to the client with an `authorization_code`.
-3.  **Exchange**: The client passes this `code` and the `code_verifier` to the `SYNO.API.Auth` v7 `login` method.
-4.  **Session**: The server validates the code and returns a standard Synology `sid` (Session ID) and sets the `id` cookie.
+## 2. Token Exchange (Step 2)
 
-## Benefits
-- **No Password Storage**: The client library never touches the user's plaintext password.
-- **Revocability**: SSO sessions can be managed and revoked centrally on the NAS.
-- **Security**: Leverages industry-standard OIDC with PKCE protection.
+*   **Endpoint**: `/webapi/auth.cgi`
+*   **API**: `SYNO.API.Auth`
+*   **Method**: `login`
+*   **Version**: `7`
 
-## Secure Integration
-Agents can be provisioned with a one-time OIDC code or a persistent device token, eliminating the need for plaintext password storage for service-to-service interactions.
+### Request Parameters (form-data)
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `type` | String | Set to `"code"`. |
+| `code` | String | The code returned in the callback. |
+| `code_verifier` | String | The plaintext PKCE verifier. |
+| `session` | String | Session isolation (`"Chat"`, `"Drive"`, etc.). |
+| `device_id` | String | Unique client identifier. |
+
+### Response Schema
+Yields a standard Synology `sid` and `SynoToken` for native API access.

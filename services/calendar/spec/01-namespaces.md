@@ -1,29 +1,26 @@
-# Synology Calendar API Namespaces
+# Event & Task Management: SYNO.Cal
 
-## Namespaces and Methods
+## 1. Calendar Operations
+*   **Endpoint**: `/webapi/entry.cgi`
+*   **API**: `SYNO.Cal.Cal`
+*   **Version**: `5`
 
-### SYNO.ShareLink.Action
-**Max Version:** 2
+### List Calendars
+*   **Method**: `list`
 
-**Methods:**
-- `convert`
-- `copy`
-- `link_by_appid`
-- `list`
-- `remove`
-- `upload`
+## 2. Event Management
+*   **API**: `SYNO.Cal.Event`
+*   **Version**: `6`
 
-### SYNO.ShareLink.Download
-**Max Version:** 1
+### Create Event
+*   **Method**: `create`
+*   **Parameters**:
+    - `calendar_id`: (Integer) Target calendar.
+    - `summary`: (String) Event title.
+    - `dtstart`: (Long) Start timestamp.
+    - `dtend`: (Long) End timestamp.
 
-**Methods:**
-- `download`
-
-### SYNO.ShareLink.Manage
-**Max Version:** 1
-
-**Methods:**
-- `get_config`
-- `get_quota`
-- `set_config`
-
+## 3. Alternative Todo Engine
+*   **API**: `SYNO.Cal.Todo`
+*   **Version**: `6`
+*   **Methods**: `list`, `create`, `set`, `delete`, `count_todo`.

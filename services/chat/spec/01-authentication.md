@@ -1,34 +1,43 @@
-# Authentication (`SYNO.API.Auth`)
+# Authentication: SYNO.API.Auth
 
 ## Overview
-Authentication is not handled by a Chat-specific endpoint, but rather by the standard DSM authentication API used across all Synology applications.
+Authentication for Synology Chat is handled through the global Synology WebAPI Authentication service. A successful login yields a session cookie (`id`) and a CSRF token (`SynoToken`) required for subsequent calls.
 
-## Login Request
+## Standard Login (User/Pass)
 
-*   **API:** `SYNO.API.Auth`
-*   **Method:** `login`
-*   **Version:** `6` (or `3` on older DSM versions)
+*   **Endpoint**: `/webapi/auth.cgi`
+*   **API**: `SYNO.API.Auth`
+*   **Method**: `login`
+*   **Version**: `6` (DSM 7 Standard)
 
-### Payload Parameters
-*   `account`: String (Username)
-*   `passwd`: String (Password)
-*   `session`: String (Typically `"Chat"` to isolate the session context)
-*   `format`: String (Set to `"cookie"`)
-*   `enable_syno_token`: String (Set to `"yes"` to enable CSRF protection)
-*   `enable_device_token`: String (Optional, `"yes"` for mobile emulation)
-*   `device_name`: String (Optional)
-*   `device_id`: String (Optional)
+### Request Parameters (form-data)
+| Parameter | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `account` | String | Yes | Username. |
+| `passwd` | String | Yes | Password. |
+| `session` | String | Yes | Session isolation ID (use `"Chat"`). |
+| `format` | String | Yes | Set to `"cookie"`. |
+| `enable_syno_token` | String | Yes | Set to `"yes"` for CSRF protection. |
 
-### Response
-Returns a JSON object containing:
-*   `sid`: The Session ID. This is typically set automatically as an `id` cookie by the server response.
-*   `synotoken`: The CSRF token. This must be extracted and included in all subsequent API requests (either as a query parameter `?SynoToken=...` or in the request body).
+### Response Schema
+```json
+{
+  "data": {
+    "sid": "TransientSessionID",
+    "synotoken": "CSRFTokenString"
+  },
+  "success": true
+}
+```
 
-## Logout Request
+## Logout
 
-*   **API:** `SYNO.API.Auth`
-*   **Method:** `logout`
-*   **Version:** `1`
+*   **Endpoint**: `/webapi/auth.cgi`
+*   **API**: `SYNO.API.Auth`
+*   **Method**: `logout`
+*   **Version**: `1`
 
-### Payload Parameters
-*   `session`: String (`"Chat"`)
+### Request Parameters
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `session` | String | The session ID to terminate (`"Chat"`). |

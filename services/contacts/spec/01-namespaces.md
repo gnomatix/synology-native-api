@@ -1,86 +1,25 @@
-# Synology Contacts API Namespaces
+# Entity Mapping: SYNO.Contacts
 
-## Namespaces and Methods
+## 1. Contact Management
+*   **Endpoint**: `/webapi/entry.cgi`
+*   **API**: `SYNO.Contacts.Contact`
+*   **Version**: `2`
 
-### SYNO.Contacts.Addressbook
-**Max Version:** 1
+### List Contacts
+*   **Method**: `list`
+*   **Parameters**:
+    - `offset`: (Integer) For pagination.
+    - `limit`: (Integer) Page size.
 
-**Methods:**
-- `copy_member`
-- `create`
-- `delete`
-- `export`
-- `get`
-- `import`
-- `import_preview`
-- `list`
-- `list_principal`
-- `move_member`
-- `set`
-- `set_addressbook_display`
-- `share_addressbook`
+### Create Contact
+*   **Method**: `create`
+*   **Parameters**:
+    - `addressbook_id`: (Integer) Target address book.
+    - `data`: (Stringified vCard/JSON) The contact payload.
 
-### SYNO.Contacts.AdminSetting
-**Max Version:** 1
+## 2. Address Book Management
+*   **API**: `SYNO.Contacts.Addressbook`
+*   **Version**: `1`
 
-**Methods:**
-- `get`
-- `migrate`
-- `set`
-- `set_sharing`
-
-### SYNO.Contacts.Contact
-**Max Version:** 2
-
-**Methods:**
-- `create`
-- `delete`
-- `export`
-- `get`
-- `get_photo`
-- `list`
-- `list_group`
-- `list_team_contact`
-- `set`
-- `toggle_group`
-- `toggle_member`
-- `toggle_person`
-- `update_usage_frequency`
-
-### SYNO.Contacts.ExternalSource
-**Max Version:** 1
-
-**Methods:**
-- `create`
-- `create_carddav`
-- `get`
-- `list`
-- `refresh`
-- `set`
-- `set_carddav`
-
-### SYNO.Contacts.Info
-**Max Version:** 2
-
-**Methods:**
-- `get`
-- `get_timezone`
-
-### SYNO.Contacts.Label
-**Max Version:** 2
-
-**Methods:**
-- `add_member`
-- `create`
-- `delete`
-- `export`
-- `list`
-- `remove_member`
-- `set`
-
-### SYNO.Contacts.OU
-**Max Version:** 1
-
-**Methods:**
-- `list`
-
+### List Address Books
+*   **Method**: `list`
