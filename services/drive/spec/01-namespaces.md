@@ -1,25 +1,34 @@
-# File Management: SYNO.SynologyDrive.Files
+# File Operations: SYNO.SynologyDrive.Files
 
-## 1. Create Folder
+## 1. Create File/Folder
 *   **Endpoint**: `/webapi/entry.cgi`
 *   **API**: `SYNO.SynologyDrive.Files`
 *   **Method**: `create`
 *   **Version**: `8`
 
 ### Request Parameters
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `path` | String | Yes | Destination path (e.g., `"/MyDrive/Subdir"`). |
-| `type` | String | Yes | Set to `"folder"`. |
-| `conflict_action` | String | Yes | `"autorename"`, `"overwrite"`, or `"stop"`. |
-| `mute` | Boolean | No | Suppress system notifications. |
-
-## 2. File Labeling (Tagging)
-*   **Method**: `label`
-*   **Version**: `1`
-
-### Request Parameters
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `files` | JSON Array | List of absolute file paths to modify. |
-| `labels` | JSON Array | Array of label commands, e.g.: `[{"action": "add", "label_id": "id"}]`. |
+| `path` | String | Full path (e.g. `"/MyDrive/doc.txt"`). |
+| `type` | String | `"file"` or `"folder"`. |
+| `conflict_action` | String | `"version"`, `"autorename"`, `"overwrite"`, `"stop"`. |
+
+## 2. Upload File
+*   **Method**: `upload` | **Version**: `8`
+- `path`: (String) Destination.
+- `conflict_action`: (String) Action on collision.
+- `modified_time`: (Long) Epoch seconds.
+
+## 3. Search Files
+*   **Method**: `search` | **Version**: `4`
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `keyword` | String | Search string. |
+| `location` | String | Search scope (e.g., `"MyDrive"`). |
+| `file_type` | String | Filter (image, document, music, video). |
+| `owner` | String | User ID or name. |
+
+## 4. Metadata Labeling
+*   **Method**: `label` | **Version**: `1`
+- `files`: (JSON Array) List of file paths.
+- `labels`: (JSON Array) Label actions.

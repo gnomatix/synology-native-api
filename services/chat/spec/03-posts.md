@@ -1,7 +1,7 @@
 # Posts & Messages: SYNO.Chat.Post
 
 ## Overview
-The `SYNO.Chat.Post` namespace manages the message lifecycle within Synology Chat. It supports standard text, threading, and real-time echo suppression.
+The `SYNO.Chat.Post` namespace manages the message lifecycle. It supports standard text, threading, reactions, pinning, and reminders.
 
 ## 1. Create Post
 *   **Endpoint**: `/webapi/entry.cgi`
@@ -12,40 +12,42 @@ The `SYNO.Chat.Post` namespace manages the message lifecycle within Synology Cha
 ### Request Parameters (form-data)
 | Parameter | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
-| `channel_id` | Integer | Yes | The destination channel ID. |
+| `channel_id` | Integer | Yes | Target channel ID. |
 | `message` | String | Yes | Message body (plain or pre-encrypted). |
-| `type` | String | Yes | Typically `"1"` for standard text messages. |
-| `is_thread` | Boolean | No | Indicates if message is a thread reply. |
-| `thread_id` | Long | No | ID of the parent post (required if `is_thread` is true). |
-| `conn_id` | String | No | Active Connection ID to suppress server echo to sender. |
-| `mobile_token` | String | No | Client token for mobile notification context. |
+| `type` | String | Yes | Typically `"1"` for standard text. |
+| `is_thread` | Boolean | No | `true` if message is a thread reply. |
+| `thread_id` | Long | No | Parent post ID (Required if `is_thread` is true). |
+| `conn_id` | String | No | Active Connection ID to suppress server echo. |
+| `mobile_token` | String | No | Client token for mobile push notifications. |
 
-### Response Model (ApiPostVo)
-```json
-{
-  "data": {
-    "post_id": 123456789,
-    "time": 1713650000
-  },
-  "success": true
-}
-```
+## 2. Edit/Update Post
+*   **Method**: `set` | **Version**: `5`
+- `post_id`: (Long) ID of message to edit.
+- `message`: (String) New message body.
 
-## 2. List Posts (History)
-Retrieves a paginated list of messages for a channel.
+## 3. Delete Post
+*   **Method**: `delete` | **Version**: `8`
+- `post_id`: (Long) ID of message to remove.
 
-*   **Endpoint**: `/webapi/entry.cgi`
-*   **Method**: `list`
-*   **Version**: `5`
+## 4. Pin/Unpin Post
+*   **Method**: `pin` / `unpin` | **Version**: `2`
+- `post_id`: (Long) ID of message to anchor.
 
-### Request Parameters
+## 5. Star/Unstar Post
+*   **Method**: `star` / `unstar` | **Version**: `2`
+- `post_id`: (Long) Personal favorite.
+
+## 6. Forward Post
+*   **Method**: `forward` | **Version**: `1`
+- `post_id`: (Long) Source message.
+- `channel_ids`: (String) Comma-separated target channel IDs.
+
+## 7. List Posts (History)
+*   **Method**: `list` | **Version**: `5`
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `channel_id` | Integer | Target channel. |
-| `post_id` | Long | The cursor. Fetches results relative to this ID. |
-| `prev_count` | Integer | Number of historical messages to fetch. |
-| `next_count` | Integer | Number of newer messages to fetch. |
-| `has` | JSON Array | Filters (e.g., `["thread"]` to filter thread contents). |
-
-### Response Model (PostsVo)
-Returns a JSON array of `PostVo` objects including `creator_id`, `create_at`, and `message` content.
+| `post_id` | Long | Cursor. Fetches messages relative to this ID. |
+| `prev_count` | Integer | Older messages to fetch. |
+| `next_count` | Integer | Newer messages to fetch. |
+| `has` | JSON Array | Filter for specific post types (e.g. `["thread"]`). |
