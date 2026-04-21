@@ -1,5 +1,6 @@
 # Local-only secrets and environment overrides
 mise.local.toml
+mise.claude-cli.toml
 .env
 .env.local
 *.secret
