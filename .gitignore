@@ -1,0 +1,8 @@
+# Local-only secrets and environment overrides
+mise.local.toml
+.env
+.env.local
+*.secret
+
+# OS cruft
+.DS_Store

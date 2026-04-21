@@ -1,0 +1,7 @@
+# Copy this file to mise.local.toml (gitignored) and fill in values.
+# mise will auto-load these into the shell when you cd into the repo.
+
+[env]
+DSM_URL  = "https://your-nas.example.com"   # no trailing slash
+DSM_USER = "your-user"
+DSM_PASS = "your-password"
