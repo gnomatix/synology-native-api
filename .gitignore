@@ -5,5 +5,5 @@ mise.claude-cli.toml
 .env.local
 *.secret
 
-# OS cruft
+# Misc
 .DS_Store
