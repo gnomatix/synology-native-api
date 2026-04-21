@@ -8,7 +8,7 @@
 - `create` (v4): `notebook_id`, `title`, `content`, `tag_ids` (JSON array).
 - `set` (v4): `object_id`, `title`, `content`, `tag_ids`.
 - `delete` (v1): `object_id`.
-- `copy` (v1) / `move` (v1): `object_id`, `notebook_id`.
+- `copy` (v1): `object_id`, `notebook_id`.
 - `restore` (v1): `object_id`, `version`.
 - `download` (v1): `object_id`, `file_id`, `format="raw"`, `thumb=true`.
 
@@ -24,7 +24,8 @@
 - `create` (v2): `title`, `done`, `priority`, `due_date`, `reminder_offset`, `note_id`, `parent_id`, `star`, `comment`.
 - `set` (v2): `object_id` (JSON array), `done`, `priority`, `star`, etc.
 - `list` (v2): `filter` (JSON).
-- `list_count` (v1): Retrieve status summaries.
+- `get` (v2): `object_id`.
+- `delete` (v2): `object_id`.
 
 ## 4. Search & Discovery
 - `SYNO.NoteStation.Info` (v3): `get`.
@@ -33,5 +34,4 @@
 
 ## 5. Security & Collaboration
 - `SYNO.NoteStation.Note.Encrypt` (v1): `delete_token` (`object_id`, `token`).
-- `SYNO.NoteStation.Share` (v1): Permissions.
-- `SYNO.NoteStation.Share.Priv` (v2): `list`.
+- `SYNO.NoteStation.Share.Priv` (v2): `list`. Per-user sharing permissions.

@@ -1,17 +1,19 @@
 # File Operations: SYNO.SynologyDrive.Files
 
+> **Version note:** Versions below reflect the upper bound observed in the Android client's Retrofit interfaces. For `create` and `label`, the client does not pin a specific version integer and negotiates via `SYNO.API.Info`. Clients should resolve the effective version dynamically.
+
 ## 1. Create File/Folder
 *   **Endpoint**: `/webapi/entry.cgi`
 *   **API**: `SYNO.SynologyDrive.Files`
 *   **Method**: `create`
-*   **Version**: `8`
+*   **Version**: negotiated via `SYNO.API.Info`
 
 ### Request Parameters
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `path` | String | Full path (e.g. `"/MyDrive/doc.txt"`). |
 | `type` | String | `"file"` or `"folder"`. |
-| `conflict_action` | String | `"version"`, `"autorename"`, `"overwrite"`, `"stop"`. |
+| `conflict_action` | String | `"version"`, `"autorename"`, `"stop"`. |
 
 ## 2. Upload File
 *   **Method**: `upload` | **Version**: `8`
@@ -29,6 +31,6 @@
 | `owner` | String | User ID or name. |
 
 ## 4. Metadata Labeling
-*   **Method**: `label` | **Version**: `1`
+*   **Method**: `label` | **Version**: negotiated via `SYNO.API.Info`
 - `files`: (JSON Array) List of file paths.
 - `labels`: (JSON Array) Label actions.

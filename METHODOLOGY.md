@@ -11,7 +11,7 @@ We utilize two primary avenues for extraction:
 
 ## Method 1: Server-Side Definition Extraction (DSM 7 `.spk`)
 
-Synology packages (`.spk` files) for DSM 7 are encrypted and signed (typically marked by the `E0AD BEEF` magic bytes). Standard `tar` utilities will fail to read them.
+Synology packages (`.spk` files) for DSM 7 are encrypted and signed (identified by the 3-byte magic `0xADBEEF`, or `0xBFBAAD` for certain variants). Standard `tar` utilities will fail to read them. The payload uses a MessagePack header + Ed25519 signature, followed by XChaCha20‑Poly1305 encrypted blocks. See synacktiv's Pwn2Own Ireland 2024 writeup for full format details.
 
 ### Tools Required
 *   **SynoXtract**: A community-built C++ utility that handles the decryption and signature verification of DSM 7 packages. (Requires `libsodium` and `msgpack-cxx`).

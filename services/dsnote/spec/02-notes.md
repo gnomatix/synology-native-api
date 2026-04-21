@@ -35,8 +35,8 @@ Management of individual note entities, including creation, retrieval, and versi
 - `object_id`: (String) Note ID.
 - Supports all parameters from `create`.
 
-## 5. Copy/Move Note
-*   **Method**: `copy` / `move` | **Version**: `1`
+## 5. Copy Note
+*   **Method**: `copy` | **Version**: `1`
 - `object_id`: (String) Source note.
 - `notebook_id`: (String) Destination notebook.
 
