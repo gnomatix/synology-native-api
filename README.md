@@ -46,6 +46,6 @@ This is an independent research project by GNOMATIX Skunkworks. It is not affili
 
 ---
 
-![GNOSWX Badge](assets/images/gnoswx-badge.png)
+![GNOSWX Badge](assets/images/gnoswx-badge-xs.png)
 
 **Do Be Bionic.**
