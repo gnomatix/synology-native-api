@@ -1,80 +1,60 @@
-# Synology Chat: Complete API Reference
+# Synology Chat: Full Implementation Reference
 
-This document provides a comprehensive mapping of every internal API method identified within the native Synology Chat application.
+This document provides the exhaustive mapping of every internal API method and parameter identified within the Synology Chat application.
 
-## 1. Global / System APIs
+## 1. Authentication & System (`SYNO.API.Auth`)
+**Endpoint**: `/webapi/auth.cgi`
+- `login` (v6): `account`, `passwd`, `session="Chat"`, `format="cookie"`, `enable_syno_token="yes"`.
+- `logout` (v1): `session="Chat"`.
 
-### SYNO.API.Info
-Used to query the CGI paths for all other APIs.
-- `query`: Retrieves the manifest of available APIs.
+## 2. Channel Management (`SYNO.Chat.Channel`)
+**Endpoint**: `/webapi/entry.cgi`
 
-### SYNO.API.Auth
-Global DSM authentication.
-- `login`: (v2-v7) Establish session.
-- `logout`: Terminate session.
+### List & Discovery
+- `list` (v5): Retrieves joined channels. Parameters: `conn_id` (optional).
+- `get` (v1): `channel_id` (Integer).
+- `search` (v1): Global search. Parameters: `keyword`, `offset`, `limit`.
 
-### SYNO.API.Encryption
-- `get_public_key`: Retrieve server public key for encrypted channels.
+### Membership & State
+- `create` (v1): `name`, `purpose`, `type` ("public"/"private").
+- `join` (v1) / `disjoin` (v1): `channel_id`.
+- `invite` (v1): `channel_id`, `user_ids` (Stringified JSON), `channel_key_encs`.
+- `kick` (v1): `channel_id`, `user_ids`.
+- `archive` (v1) / `unarchive` (v1): `channel_id`.
+- `promote` (v1): Convert DM to named channel. `channel_id`, `name`, `purpose`.
+- `enter` (v1): `channel_id`, `conn_id`.
+- `view` (v3): `channel_id`, `conn_id`. Marks channel as read.
 
-## 2. Channel Management (SYNO.Chat.Channel)
+## 3. Post & Message Engine (`SYNO.Chat.Post`)
+**Endpoint**: `/webapi/entry.cgi`
 
-### Namespaces:
-- `SYNO.Chat.Channel`: Core channel operations.
-- `SYNO.Chat.Channel.Named`: Public/Private named channels.
-- `SYNO.Chat.Channel.Anonymous`: Direct Messages.
-- `SYNO.Chat.Channel.Chatbot`: Bot-specific channels.
-- `SYNO.Chat.Channel.Member`: Membership management.
-- `SYNO.Chat.Channel.Preference`: Notification and display settings.
+### Core Message CRUD
+- `create` (v5): `channel_id`, `message`, `type`, `is_thread`, `thread_id`, `conn_id`, `mobile_token`.
+- `set` (v5): Edit message. `post_id`, `message`.
+- `delete` (v1): `post_id`.
+- `list` (v5): `channel_id`, `post_id` (cursor), `thread_id`, `prev_count`, `next_count`, `has` (JSON array).
+- `forward` (v1): `post_id`, `channel_ids` (comma-separated).
 
-### Complete Method List:
-- `list`: Retrieve all joined channels.
-- `get`: Fetch specific channel metadata.
-- `create`: Initialize a new channel/DM.
-- `join`: Join a public channel.
-- `disjoin`: Leave a channel.
-- `invite`: Invite users to a private channel.
-- `kick`: Remove users.
-- `archive`: Archive a channel.
-- `unarchive`: Restore a channel.
-- `promote`: Convert a DM/Anonymous channel to a Named channel.
-- `enter`: Signal that user has opened the channel UI.
-- `view`: Update "last read" status.
-- `search`: Global search across channels.
+### Interactions & Metadata
+- `pin` (v1) / `unpin` (v1): `post_id`.
+- `star` (v1) / `unstar` (v1): `post_id`.
+- `stick` (v1) / `unstick` (v1): `post_id`. Native top-level "sticking".
+- `get_read_status` (v1): `post_id`. Returns detailed "seen by" metrics.
+- `list_editable` (v1): `channel_id`. Fetch edit history for messages.
 
-## 3. Post & Message Engine (SYNO.Chat.Post)
+### Advanced Features
+- **Reactions**: `SYNO.Chat.Post.Reaction` (v1) -> `set`/`delete`. Params: `post_id`, `sticker_id`, `sticker_name`.
+- **Scheduled**: `SYNO.Chat.Post.Schedule` (v1) -> `create`. Params: `channel_id`, `message`, `send_at`.
+- **Polls**: `SYNO.Chat.Post.Vote` (v1) -> `vote`. Params: `post_id`, `choice_ids`.
+- **Hashtags**: `SYNO.Chat.Post.Hashtag` (v1) -> `set`. Params: `post_id`, `hashtag`.
+- **Reminders**: `SYNO.Chat.Post.Reminder` (v1) -> `set`. Params: `post_id`, `remind_at`.
 
-### Namespaces:
-- `SYNO.Chat.Post`: Primary message CRUD.
-- `SYNO.Chat.Post.Attachment`: File and link metadata.
-- `SYNO.Chat.Post.File`: Native file handling.
-- `SYNO.Chat.Post.Hashtag`: Searchable tags.
-- `SYNO.Chat.Post.Reaction`: Emoji interactions.
-- `SYNO.Chat.Post.Reminder`: Native reminders.
-- `SYNO.Chat.Post.Schedule`: Future-dated messages.
-- `SYNO.Chat.Post.Subscribe`: Thread subscriptions.
-- `SYNO.Chat.Post.Vote`: Native polls.
+## 4. User & Real-time (`SYNO.Chat.User`)
+**Endpoint**: `/webapi/entry.cgi`
+- `get` (v1): Current user profile.
+- `set` (v1): `nickname`, `description`, `email`, `remove_avatar` (Boolean).
+- `polling` (v1): `connectAbortToken`. Long-polling transport.
+- `update_key` (v1): `conn_id`, `public_key`, `private_key_enc`.
 
-### Complete Method List:
-- `create`: Send message (supports threading and conn_id).
-- `set`: Edit existing message.
-- `delete`: Remove message.
-- `list`: Fetch history (supports cursors and thread filtering).
-- `star` / `unstar`: Personal bookmarks.
-- `pin` / `unpin`: Channel-level anchoring.
-- `stick` / `unstick`: Native "sticking" feature.
-- `forward`: Forward message to another channel.
-- `trigger`: Execute bot-interactive actions.
-- `vote`: Submit a choice to a poll.
-- `list_editable`: Fetch history of edits for a post.
-- `get_read_status`: Detailed "seen by" list.
-
-## 4. User & Real-time (SYNO.Chat.User)
-
-### Complete Method List:
-- `get`: Current user profile.
-- `set`: Update profile (avatar, nickname, email).
-- `polling`: The core long-polling / WebSocket gateway.
-- `update_key`: Exchange encryption keys.
-- `notification_badge`: Fetch global unread counts.
-- `list_bot`: Retrieve available interactive bots.
-- `change_password`: Native password update.
+## 5. Attachment Handling (`SYNO.Chat.Post.Attachment`)
+- `trigger` (v1): `post_id`, `payload`. For bot interactions.
