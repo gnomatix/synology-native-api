@@ -10,23 +10,31 @@ While the official community has historically operated within the constraints of
 
 ## Documentation Standard
 
-Every specification in this repository adheres to a rigorous engineering standard:
-- **CGI Entry Points**: Precise routing for every API call.
-- **Strongly-Typed Request Schemas**: Derived from native Retrofit interfaces, including required status and data types (Long, Boolean, Stringified JSON).
-- **Response Model Definitions**: Detailed mapping of JSON return objects.
-- **Protocol edge-cases**: Documentation on real-time signal paths, event suppression (via connection-id), and cursor-based synchronization.
+Every endpoint follows a consistent template: HTTP routing, parameters table, working `curl` example, response shape (named against the decompiled Android Vo class where available), endpoint-specific errors, and a source attribution line pointing back to the decompiled artifact that backs each claim.
+
+Docs are tiered explicitly:
+
+- **Tier 1** — Retrofit `@Field` annotations + response Vo class + error-code recovery logic are all verified in decompiled source. Full template with concrete request/response examples. Most of Chat, Drive, and DS Note sit here.
+- **Tier 2** — Server-side `.lib` JSON manifest confirms the namespace/method/version; parameter names and response shapes are not (yet) extracted. Marked **UNVERIFIED** inline with a note on what's needed to promote the entry. Most of Calendar and Contacts sit here because no Android client was cached during the initial research pass.
+
+Where the two sides disagree, the source wins — and the docs say so.
 
 ## Specification Index
 
+Each service has its own directory with a `spec/` subfolder and a machine-readable `manifest.json` (the verbatim `SYNO.*.lib` JSON extracted from the DSM package).
+
 ### Collaborative Services
-*   **[Synology Chat](services/chat/spec/)**: High-fidelity mapping of Channels, Posts, and Real-time Polling logic.
-*   **[Advanced Chat Features](services/chat/spec/06-interactions.md)**: Reactions, Pins, Polls, and Reminders.*   **[Synology DS note](services/dsnote/spec/)**: Full Task (Todo) engine specification including priority and sub-task hierarchies.
-*   **[Synology Drive](services/drive/spec/)**: Documentation of native file management and organizational labeling.
+*   **[Synology Chat](services/chat/spec/)** ([manifest](services/chat/manifest.json)) — channels, posts, reactions, scheduled posts, polls, reminders, hashtags, bot attachments. `SYNO.Chat.*` namespaces.
+*   **[Synology Drive](services/drive/spec/)** — files, sharing, advanced sharing, team folders, revisions, notifications, sync profiles. `SYNO.SynologyDrive.*` namespaces.
+*   **[Synology DS Note](services/dsnote/spec/)** — notes, notebooks, todos (with subtask hierarchies), tags, smart notebooks, versioning, encryption, sharing. `SYNO.NoteStation.*` namespaces.
 
 ### Management & Directory
-*   **[Synology Contacts](services/contacts/spec/)**: Entity mapping for people and complex organizations.
-*   **[Synology Calendar](services/calendar/spec/)**: Integrated event, scheduling, and task management.
-*   **[Identity & SSO](services/chat/spec/05-oidc-auth.md)**: Native OIDC Authorization Code flow with PKCE.
+*   **[Synology Contacts](services/contacts/spec/)** ([manifest](services/contacts/manifest.json)) — contacts, address books, labels, external (CardDAV/LDAP) sources, organizational units, admin settings. `SYNO.Contacts.*` namespaces.
+*   **[Synology Calendar](services/calendar/spec/)** ([manifest](services/calendar/manifest.json)) — calendars, events (with full iCalendar interop), todos, Jitsi integration, settings. `SYNO.Cal.*` namespaces.
+*   **[Identity & SSO](services/chat/spec/05-oidc-auth.md)** — OIDC Authorization Code flow with PKCE (DSM 7 `SYNO.API.Auth` v7).
+
+### DAV Protocols
+*   **[WebDAV Server management](services/webdav/spec/)** ([manifest](services/webdav/manifest.json)) — the *admin-only* `SYNO.WebDAV.*` webapi for configuring the DAV server. The DAV protocols themselves (RFC 4918 WebDAV, RFC 4791 CalDAV, RFC 6352 CardDAV) are standard; use any RFC-compliant client.
 
 ## Methodology
 
