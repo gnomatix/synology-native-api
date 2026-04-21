@@ -1,37 +1,115 @@
-# Synology DS Note: Full Implementation Reference
+# DS Note: Complete API Reference
 
-## 1. Note Operations (`SYNO.NoteStation.Note`)
-**Endpoint**: `/webapi/entry.cgi`
+Exhaustive inventory of every verified endpoint. See [00-overview.md](00-overview.md) for global conventions.
 
-- `list` (v4): `filter` (JSON), `smart_id`, `perm_from`, `offset`, `limit`.
-- `get` (v4): `object_id`, `version`. Returns HTML content.
-- `create` (v4): `notebook_id`, `title`, `content`, `tag_ids` (JSON array).
-- `set` (v4): `object_id`, `title`, `content`, `tag_ids`.
-- `delete` (v1): `object_id`.
-- `copy` (v1): `object_id`, `notebook_id`.
-- `restore` (v1): `object_id`, `version`.
-- `download` (v1): `object_id`, `file_id`, `format="raw"`, `thumb=true`.
+## SYNO.NoteStation.Info
 
-## 2. Notebooks & Shelves (`SYNO.NoteStation.Notebook`)
-- `list` (v1): Retrieve hierarchy.
-- `create` (v1): `name`, `shelf_id` (optional).
-- `set` (v1): `object_id`, `name`.
-- `delete` (v1): `object_id`.
+Detail: [01-namespaces.md](01-namespaces.md#info).
 
-## 3. Todo / Task Engine (`SYNO.NoteStation.Todo`)
-**Endpoint**: `/webapi/entry.cgi`
+| Method | Max Ver | Purpose |
+| :--- | :---: | :--- |
+| `get` | 3 | Server capabilities and quota |
 
-- `create` (v2): `title`, `done`, `priority`, `due_date`, `reminder_offset`, `note_id`, `parent_id`, `star`, `comment`.
-- `set` (v2): `object_id` (JSON array), `done`, `priority`, `star`, etc.
-- `list` (v2): `filter` (JSON).
-- `get` (v2): `object_id`.
-- `delete` (v2): `object_id`.
+Version flags: `VERSION=1`, `VERSION_2_ALLOW_SHARE=2`, `VERSION_3_PRECISE_SEARCH=3`.
 
-## 4. Search & Discovery
-- `SYNO.NoteStation.Info` (v3): `get`.
-- `SYNO.NoteStation.Smart` (v1): `list`, `create`, `delete`.
-- `SYNO.NoteStation.Tag` (v2): `list`, `create`, `delete`.
+## SYNO.NoteStation.Notebook
 
-## 5. Security & Collaboration
-- `SYNO.NoteStation.Note.Encrypt` (v1): `delete_token` (`object_id`, `token`).
-- `SYNO.NoteStation.Share.Priv` (v2): `list`. Per-user sharing permissions.
+Detail: [01-namespaces.md](01-namespaces.md#notebooks).
+
+| Method | Ver | Purpose |
+| :--- | :---: | :--- |
+| `list` | 1 | List notebooks |
+| `get` | 1 | Get single notebook |
+| `create` | 1 | Create notebook |
+| `set` | 1 | Update notebook |
+| `delete` | 1 | Delete notebook |
+
+Supported: `[1, 2]`. `VERSION_2_STACK=2` adds a `stack` field on the response.
+
+## SYNO.NoteStation.Note
+
+Detail: [02-notes.md](02-notes.md).
+
+| Method | Ver | Purpose |
+| :--- | :---: | :--- |
+| `list` | 4 | List notes |
+| `get` | 4 | Fetch note (and content) |
+| `create` | 4 | Create note |
+| `set` | 4 | Update note (also used to move: change `notebook_id`) |
+| `delete` | 1 | Delete or recycle |
+| `copy` | 1 | Copy to another notebook |
+| `restore` | 1 | Restore from recycle / revert version |
+| `download` | 1 | Download attachment |
+| `get_attachment_text` | 1 | Extract searchable text from attachment |
+
+Supported: `[1, 2, 3, 4]`. `VERSION_4_ATTACH_SEARCH=4` (current).
+
+## SYNO.NoteStation.Note.Version
+
+Detail: [02-notes.md](02-notes.md#version-history).
+
+| Method | Ver | Purpose |
+| :--- | :---: | :--- |
+| `list` | 1 | List revisions |
+| `get` | 1 | Fetch revision content |
+| `restore` | 1 | Revert to older revision |
+
+## SYNO.NoteStation.Note.Encrypt
+
+Detail: [02-notes.md](02-notes.md#encryption). **Actual methods are `create`/`check`/`delete` — not `delete_token` as earlier documentation claimed.**
+
+| Method | Ver | Purpose |
+| :--- | :---: | :--- |
+| `create` | 1 | Set encryption token |
+| `check` | 1 | Verify token |
+| `delete` | 1 | Remove encryption |
+
+## SYNO.NoteStation.Todo
+
+Detail: [01-namespaces.md](01-namespaces.md#todos).
+
+| Method | Ver | Purpose |
+| :--- | :---: | :--- |
+| `list` | 2 | List tasks (with filter) |
+| `get` | 2 | Get single task |
+| `create` | 2 | Create task |
+| `set` | 2 | Update task(s) — supports batch via `object_id` array |
+| `delete` | 2 | Delete task(s) |
+
+`VERSION_2_SUBTASK=2` enables `parent_id` subtask hierarchy.
+
+## SYNO.NoteStation.Tag
+
+Detail: [01-namespaces.md](01-namespaces.md#tags).
+
+| Method | Ver | Purpose |
+| :--- | :---: | :--- |
+| `list` | 2 | List tags |
+| `set` | 2 | Create/update tag |
+| `delete` | 2 | Delete tag |
+
+## SYNO.NoteStation.Smart
+
+Detail: [01-namespaces.md](01-namespaces.md#smart-notebooks).
+
+| Method | Ver | Purpose |
+| :--- | :---: | :--- |
+| `list` | 1 | List smart notebooks |
+| `get` | 1 | Get smart notebook |
+| `create` | 1 | Create smart notebook |
+| `set` | 1 | Update smart notebook |
+| `delete` | 1 | Delete smart notebook |
+
+Exact `filter` shape is **UNVERIFIED** — confirm via live traffic.
+
+## SYNO.NoteStation.Share.Priv
+
+Detail: [01-namespaces.md](01-namespaces.md#sharing).
+
+| Method | Ver | Purpose |
+| :--- | :---: | :--- |
+| `list` | 2 | List per-user/group shares on a note |
+
+`VERSION_2_GROUP=2` adds group-share support.
+
+> `SYNO.NoteStation.Share` (without `.Priv`) is **not** a separate namespace — earlier documentation listed it in error. Only `SYNO.NoteStation.Share.Priv` is in the decompiled client.
