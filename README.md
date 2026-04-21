@@ -20,7 +20,7 @@ Every specification in this repository adheres to a rigorous engineering standar
 
 ### Collaborative Services
 *   **[Synology Chat](services/chat/spec/)**: High-fidelity mapping of Channels, Posts, and Real-time Polling logic.
-*   **[Synology DS note](services/dsnote/spec/)**: Full Task (Todo) engine specification including priority and sub-task hierarchies.
+*   **[Advanced Chat Features](services/chat/spec/06-interactions.md)**: Reactions, Pins, Polls, and Reminders.*   **[Synology DS note](services/dsnote/spec/)**: Full Task (Todo) engine specification including priority and sub-task hierarchies.
 *   **[Synology Drive](services/drive/spec/)**: Documentation of native file management and organizational labeling.
 
 ### Management & Directory
