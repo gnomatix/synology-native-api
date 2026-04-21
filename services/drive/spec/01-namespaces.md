@@ -1,33 +1,25 @@
-# File Management & Labels: SYNO.SynologyDrive
+# File Management: SYNO.SynologyDrive.Files
 
-## 1. File Operations (Files)
+## 1. Create Folder
 *   **Endpoint**: `/webapi/entry.cgi`
 *   **API**: `SYNO.SynologyDrive.Files`
-
-### Create Folder (Version 8)
 *   **Method**: `create`
-*   **Parameters**:
-    - `path`: (String) Full destination path (e.g., `"/MyDrive/Research"`).
-    - `type`: (String) Set to `"folder"`.
-    - `conflict_action`: (String) `"autorename"`, `"overwrite"`, or `"stop"`.
-    - `mute`: (Boolean) Suppress notifications if true.
+*   **Version**: `8`
 
-### List Files (Version 5)
-*   **Method**: `list`
-*   **Parameters**:
-    - `path`: (String) Parent folder path.
-    - `offset`: (Integer) For pagination.
-    - `limit`: (Integer) Page size.
-    - `sort_by`: (String) `"name"`, `"size"`, `"modified_time"`, `"type"`.
-    - `sort_direction`: (String) `"asc"` or `"desc"`.
+### Request Parameters
+| Parameter | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `path` | String | Yes | Destination path (e.g., `"/MyDrive/Subdir"`). |
+| `type` | String | Yes | Set to `"folder"`. |
+| `conflict_action` | String | Yes | `"autorename"`, `"overwrite"`, or `"stop"`. |
+| `mute` | Boolean | No | Suppress system notifications. |
 
-## 2. Metadata Labels (Labels)
-*   **API**: `SYNO.SynologyDrive.Files`
+## 2. File Labeling (Tagging)
 *   **Method**: `label`
 *   **Version**: `1`
 
 ### Request Parameters
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `files` | JSON Array | Array of absolute file paths to modify. |
-| `labels` | JSON Array | Array of objects: `[{"action": "add", "label_id": "id"}]`. Actions: `"add"`, `"delete"`. |
+| `files` | JSON Array | List of absolute file paths to modify. |
+| `labels` | JSON Array | Array of label commands, e.g.: `[{"action": "add", "label_id": "id"}]`. |

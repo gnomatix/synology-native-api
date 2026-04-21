@@ -1,11 +1,9 @@
 # Posts & Messages: SYNO.Chat.Post
 
 ## Overview
-The `SYNO.Chat.Post` namespace manages the creation, modification, and retrieval of messages within channels and threads.
+The `SYNO.Chat.Post` namespace manages the message lifecycle within Synology Chat. It supports standard text, threading, and real-time echo suppression.
 
-## 1. Create Post (Send Message)
-Sends a new message. Supports threading and connection-id suppression.
-
+## 1. Create Post
 *   **Endpoint**: `/webapi/entry.cgi`
 *   **API**: `SYNO.Chat.Post`
 *   **Method**: `create`
@@ -14,15 +12,15 @@ Sends a new message. Supports threading and connection-id suppression.
 ### Request Parameters (form-data)
 | Parameter | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
-| `channel_id` | Integer | Yes | The target channel ID. |
-| `message` | String | Yes | Plaintext or ciphertext message content. |
-| `type` | String | Yes | Use `"1"` for standard text. |
-| `is_thread` | Boolean | No | Set `true` to reply to a thread. |
-| `thread_id` | Long | No | The parent `post_id` (Required if `is_thread` is true). |
-| `conn_id` | String | No | The active Connection ID. Prevents the server from echoing the message back to the sender in the polling stream. |
-| `mobile_token` | String | No | Optional token for mobile delivery context. |
+| `channel_id` | Integer | Yes | The destination channel ID. |
+| `message` | String | Yes | Message body (plain or pre-encrypted). |
+| `type` | String | Yes | Typically `"1"` for standard text messages. |
+| `is_thread` | Boolean | No | Indicates if message is a thread reply. |
+| `thread_id` | Long | No | ID of the parent post (required if `is_thread` is true). |
+| `conn_id` | String | No | Active Connection ID to suppress server echo to sender. |
+| `mobile_token` | String | No | Client token for mobile notification context. |
 
-### Response Schema
+### Response Model (ApiPostVo)
 ```json
 {
   "data": {
@@ -34,10 +32,9 @@ Sends a new message. Supports threading and connection-id suppression.
 ```
 
 ## 2. List Posts (History)
-Retrieves historical messages for a channel with cursor-based pagination.
+Retrieves a paginated list of messages for a channel.
 
 *   **Endpoint**: `/webapi/entry.cgi`
-*   **API**: `SYNO.Chat.Post`
 *   **Method**: `list`
 *   **Version**: `5`
 
@@ -45,7 +42,10 @@ Retrieves historical messages for a channel with cursor-based pagination.
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
 | `channel_id` | Integer | Target channel. |
-| `post_id` | Long | The cursor. Fetches messages relative to this ID. |
-| `prev_count` | Integer | Count of older messages to fetch. |
-| `next_count` | Integer | Count of newer messages to fetch. |
-| `has` | JSON Array | Filter for specific post types (e.g. `["thread"]`). |
+| `post_id` | Long | The cursor. Fetches results relative to this ID. |
+| `prev_count` | Integer | Number of historical messages to fetch. |
+| `next_count` | Integer | Number of newer messages to fetch. |
+| `has` | JSON Array | Filters (e.g., `["thread"]` to filter thread contents). |
+
+### Response Model (PostsVo)
+Returns a JSON array of `PostVo` objects including `creator_id`, `create_at`, and `message` content.
