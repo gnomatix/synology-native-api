@@ -1,22 +1,19 @@
 # Synology Drive API Namespaces
 
-## Namespaces and Methods
+## 1. File Operations (`SYNO.SynologyDrive.Files`)
 
-### SYNO.SynologyDrive.Files
-**Methods:**
-- `list`
-- `get`
-- `create`
-- `set`
-- `delete`
-- `copy`
-- `move`
-- `rename`
+### Create Folder
+*   **Method:** `create` | **Version:** `8`
+*   **Parameters:**
+    *   `path`: Full destination path (e.g., `"/MyDrive/Work/NewFolder"`).
+    *   `type`: Set to `"folder"`.
+    *   `conflict_action`: `"autorename"`, `"overwrite"`, or `"stop"`.
 
-### SYNO.SynologyDrive.Labels
-**Methods:**
-- `list`
-- `get`
-- `set`
-- `delete`
+### Label / Tag Files
+*   **Method:** `label` | **Version:** `1`
+*   **Parameters:**
+    *   `files`: JSON Array of file paths.
+    *   `labels`: JSON Array of objects, e.g., `[{"action": "add", "label_id": "123"}]`.
 
+## 2. Labels Management (`SYNO.SynologyDrive.Labels`)
+Used to manage the global set of labels/tags available in the Drive ecosystem.
