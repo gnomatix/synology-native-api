@@ -1,11 +1,39 @@
 # Synology DS Note API Namespaces
 
-## Namespaces
-- **SYNO.NoteStation.Note**: CRUD for individual notes.
-- **SYNO.NoteStation.Notebook**: Notebook and shelf management.
-- **SYNO.NoteStation.Tag**: Full tagging support.
-- **SYNO.NoteStation.Todo**: **Comprehensive Task Management.**
-- **SYNO.NoteStation.Shortcut**: Quick access link management.
-- **SYNO.NoteStation.Smart**: Smart notebook and filter management.
-- **SYNO.NoteStation.Share**: Permissions and collaboration.
+## Namespaces and Methods
+
+### SYNO.NoteStation.Note
+**Methods:**
+- `list`
+- `get`
+- `create`
+- `set`
+- `delete`
+- `copy`
+- `move`
+
+### SYNO.NoteStation.Notebook
+**Methods:**
+- `list`
+- `get`
+- `create`
+- `set`
+- `delete`
+
+### SYNO.NoteStation.Tag
+**Methods:**
+- `list`
+- `create`
+- `delete`
+- `set`
+
+### SYNO.NoteStation.Todo
+**Methods:**
+- `list`
+- `get`
+- `create`
+- `set`
+- `delete`
+- `list_count`
+- `clean_complete`
 

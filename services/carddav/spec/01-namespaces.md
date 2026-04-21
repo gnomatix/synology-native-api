@@ -1,5 +1,23 @@
-# Synology CardDAV Server API
+# Synology Carddav API Namespaces
 
-## Namespaces
-- **SYNO.ContactAndCalendar**: Management of underlying DAV principals and resources.
+## Namespaces and Methods
+
+### SYNO.ContactAndCalendar.Common
+**Max Version:** 1
+
+**Methods:**
+- `get`
+- `set`
+
+### SYNO.ContactAndCalendar.Contacts
+**Max Version:** 1
+
+**Methods:**
+- `add_card`
+- `delete_cards`
+- `edit_card`
+- `export_all_cards`
+- `export_cards`
+- `import_cards`
+- `list_cards`
 

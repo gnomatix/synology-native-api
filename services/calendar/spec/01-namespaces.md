@@ -1,8 +1,29 @@
-# Synology Calendar API
+# Synology Calendar API Namespaces
 
-## Namespaces
-- **SYNO.Cal.Cal**: Calendar management.
-- **SYNO.Cal.Event**: Event creation and search.
-- **SYNO.Cal.Todo**: **ANOTHER TODO ENGINE.** Synology has multiple todo implementations.
-- **SYNO.Cal.Contact**: Contact integration for events.
+## Namespaces and Methods
+
+### SYNO.ShareLink.Action
+**Max Version:** 2
+
+**Methods:**
+- `convert`
+- `copy`
+- `link_by_appid`
+- `list`
+- `remove`
+- `upload`
+
+### SYNO.ShareLink.Download
+**Max Version:** 1
+
+**Methods:**
+- `download`
+
+### SYNO.ShareLink.Manage
+**Max Version:** 1
+
+**Methods:**
+- `get_config`
+- `get_quota`
+- `set_config`
 

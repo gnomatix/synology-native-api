@@ -1,5 +1,18 @@
-# Synology WebDAV Server API
+# Synology Webdav API Namespaces
 
-## Namespaces
-- **SYNO.WebDAV**: Configuration and service control for WebDAV.
+## Namespaces and Methods
+
+### SYNO.WebDAV.CalDAV.Calendar
+**Max Version:** 1
+
+**Methods:**
+- `delete`
+- `list`
+
+### SYNO.WebDAV.Common
+**Max Version:** 1
+
+**Methods:**
+- `get`
+- `set`
 
