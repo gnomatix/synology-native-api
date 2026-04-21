@@ -1,6 +1,6 @@
 # Synology Native API Specification
 
-![GNOSWX Logo](assets/images/gnoswx-logo.png)
+![GNOSWX Logo](assets/images/project-banner-1.png)
 
 ## Overview
 
